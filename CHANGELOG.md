@@ -7,6 +7,13 @@ on `main`.
 
 ## Unreleased
 
+## 0.22.2 - 2026-12-23
+
+### Added
+
+- A footer on every page of the site with links to OgamLabs, which makes
+  SwiftUI Blocks, and to its apps Hilo, CholloGas and Mulligan.
+
 ## 0.22.1 - 2026-12-02
 
 ### Added
