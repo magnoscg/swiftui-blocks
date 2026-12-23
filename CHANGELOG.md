@@ -7,6 +7,8 @@ on `main`.
 
 ## Unreleased
 
+## 0.22.2 - 2026-12-23
+
 ### Added
 
 - A footer on every page of the site with links to OgamLabs, which makes
