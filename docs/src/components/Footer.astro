@@ -1,0 +1,94 @@
+---
+// Starlight's footer, followed by who makes the site and its other projects. Each link goes to the address that site
+// declares as canonical in the language of the page. CholloGas has one for both.
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { landingLang } from '../lib/landing';
+
+const footer = {
+  en: {
+    label: 'More from OgamLabs',
+    projects: [
+      { name: 'OgamLabs', about: 'Makes SwiftUI Blocks', href: 'https://ogamlabs.com/en' },
+      { name: 'Hilo', about: 'Daily word game', href: 'https://hilo.ogamlabs.com/en/' },
+      { name: 'CholloGas', about: 'Cheap fuel in Spain', href: 'https://chollogas.ogamlabs.com/' },
+      { name: 'Mulligan', about: 'Card deck builder', href: 'https://mulligan.ogamlabs.com/en/' },
+    ],
+  },
+  es: {
+    label: 'Más de OgamLabs',
+    projects: [
+      { name: 'OgamLabs', about: 'Crea SwiftUI Blocks', href: 'https://ogamlabs.com/' },
+      { name: 'Hilo', about: 'Juego diario de palabras', href: 'https://hilo.ogamlabs.com/' },
+      { name: 'CholloGas', about: 'Gasolina barata', href: 'https://chollogas.ogamlabs.com/' },
+      { name: 'Mulligan', about: 'Constructor de mazos', href: 'https://mulligan.ogamlabs.com/' },
+    ],
+  },
+};
+const { label, projects } = footer[landingLang(Astro.url.pathname) ?? 'en'];
+---
+
+<Default />
+<nav class="projects print:hidden" aria-label={label}>
+  <ul>
+    {
+      projects.map(({ name, about, href }) => (
+        <li>
+          <a href={href}>
+            <span class="name" translate="no">{name}</span> {about}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .projects {
+    container-type: inline-size;
+    margin-top: 3rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @container (min-width: 40rem) {
+    ul {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  a {
+    display: block;
+    padding-block: 0.6rem;
+    border-radius: 0.25rem;
+    font-size: var(--sl-text-sm);
+    line-height: 1.45;
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+  }
+
+  .name {
+    display: block;
+    font-weight: 500;
+    color: var(--sl-color-gray-2);
+  }
+
+  a:hover .name {
+    color: var(--sl-color-white);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+</style>
